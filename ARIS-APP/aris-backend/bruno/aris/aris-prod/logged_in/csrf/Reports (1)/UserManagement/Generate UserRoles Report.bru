@@ -1,0 +1,30 @@
+﻿meta {
+  name: Generate UserRoles Report
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://example.com/api/reports/generate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "templateName": "combined_clinical_report",
+    "fileName": "Staph_Treatment_Review_2026.pdf",
+    
+    "userRoleFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "grantedAt",
+      "ascending": false
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,69 @@
+.body {
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-color);
+  text-align: center;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-gray);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background-color: var(--base-color);
+  min-height: 100vh;
+  width: min(60%, 800px);
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  fill: var(--text-color);
+  height: 250px;
+}
+
+.heading {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 30px;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.login {
+  border: none;
+  border-radius: 6px;
+  padding: 0.85em;
+  height: 50px;
+  min-width: 180px;
+  background-color: var(--uk-blue);
+  color: var(--base-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 200ms ease;
+}
+
+.login:hover {
+  background-color: var(--uk-blue-hover);
+}
+
+@media (max-width: 1100px) {
+  .card {
+    width: 100%;
+  }
+}

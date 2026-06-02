@@ -1,0 +1,15 @@
+meta {
+  name: TOTP Entfernen
+  type: http
+  seq: 1
+}
+
+delete {
+  url: http://localhost:8080/api/auth/mfa/totp
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,16 @@
+﻿meta {
+  name: RemoveTypeFromParent
+  type: http
+  seq: 10
+}
+
+delete {
+  url: https://example.com/api/types/2/parent
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

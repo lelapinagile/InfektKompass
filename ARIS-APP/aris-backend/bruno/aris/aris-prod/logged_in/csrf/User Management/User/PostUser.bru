@@ -1,0 +1,25 @@
+﻿meta {
+  name: PostUser
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/users
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstname": "John",
+    "lastname": "Doe",
+    "email": "john.doe@example.com",
+    "pwdhash": "MySecret123"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,16 @@
+meta {
+  name: DeletePermissionsToRole
+  type: http
+  seq: 2
+}
+
+delete {
+  url: http://localhost:8080/api/roles/1/permissions/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

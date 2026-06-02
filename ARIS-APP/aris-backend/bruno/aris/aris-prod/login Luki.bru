@@ -1,0 +1,43 @@
+﻿meta {
+  name: login Luki
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://example.com/api/auth/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "test.user@example.com",
+    "password": "12345678",
+    "rememberMe": true
+  }
+}
+
+script:pre-request {
+  let jar = bru.cookies.jar();
+  jar.clear();
+  
+  // Fetch CSRF token
+  console.info("fetching csrf token: ")
+  const requestResponse = await bru.runRequest("aris-prod/csrf");
+  console.info("old csrf token: " + requestResponse.data.token);
+  // Set Header
+  req.setHeader(requestResponse.data.headerName, requestResponse.data.token);
+  
+}
+
+script:post-response {
+  const requestResponse = await bru.runRequest("aris-prod/csrf");
+  console.info("new csrf token: " + requestResponse.data.token);
+  bru.setVar("xsrf", requestResponse.data);
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

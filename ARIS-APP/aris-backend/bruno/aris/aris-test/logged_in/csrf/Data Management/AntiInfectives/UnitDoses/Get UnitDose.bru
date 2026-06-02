@@ -1,0 +1,15 @@
+meta {
+  name: Get UnitDose
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8080/api/unit_doses/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

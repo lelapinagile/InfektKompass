@@ -1,0 +1,16 @@
+meta {
+  name: GetTypeAtRev
+  type: http
+  seq: 21
+}
+
+get {
+  url: http://localhost:8080/api/audit/types/1/revision/1000
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

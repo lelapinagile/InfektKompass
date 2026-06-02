@@ -1,0 +1,25 @@
+meta {
+  name: Create Department
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/departments
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "397890",
+    "comment": "Hals-Nasen-Ohren",
+    "parentDepartmentId": 1
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

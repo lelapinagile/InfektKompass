@@ -1,0 +1,37 @@
+﻿meta {
+  name: Update Full AntiInfective
+  type: http
+  seq: 8
+}
+
+put {
+  url: https://example.com/api/anti_infectives/1/full
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "activeIngredient": "Amoxicillin4",
+    "categoryRestrictorsId": 1,
+    "unitDose": [
+      {
+        "id": 32,
+        "name": "Intravenous Loading Dose",
+        "adultDose": "1g single dose",
+        "highDose": "2g single dose",
+        "comment": "New preparation being added",
+        "routes": [
+          {
+            "id": 2
+          }
+        ]
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

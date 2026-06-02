@@ -1,0 +1,16 @@
+﻿meta {
+  name: Get Children Of Department
+  type: http
+  seq: 9
+}
+
+get {
+  url: https://example.com/api/departments/parent/2/children
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

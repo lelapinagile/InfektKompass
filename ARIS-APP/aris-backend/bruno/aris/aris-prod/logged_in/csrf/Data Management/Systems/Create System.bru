@@ -1,0 +1,23 @@
+﻿meta {
+  name: Create System
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/systems
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name" : "Herz",
+    "comment": "Aua!"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

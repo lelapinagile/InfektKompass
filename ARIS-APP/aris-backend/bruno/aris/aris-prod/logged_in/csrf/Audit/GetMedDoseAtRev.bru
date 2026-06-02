@@ -1,0 +1,16 @@
+﻿meta {
+  name: GetMedDoseAtRev
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://example.com/api/audit/med_doses/1/revision/100
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

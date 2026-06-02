@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konto aktivieren</title>
+</head>
+<body style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f4f6f8; margin: 0; padding: 0;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f4f6f8; padding: 40px 0;">
+    <tr>
+        <td align="center">
+            <table width="600" border="0" cellspacing="0" cellpadding="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden;">
+                <!-- Header -->
+                <tr>
+                    <td style="background-color: #0052cc; padding: 30px; text-align: center;">
+                        <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 600;">ARIS - Infekt Kompass</h1>
+                    </td>
+                </tr>
+
+                <!-- Content -->
+                <tr>
+                    <td style="padding: 40px 30px; color: #333333; line-height: 1.6;">
+                        <p style="font-size: 16px; margin: 0 0 20px 0;">Hallo <span th:text="${firstName}" style="font-weight: bold;">Max</span> <span th:text="${lastName}" style="font-weight: bold;">Mustermann</span>,</p>
+
+                        <p style="margin: 0 0 20px 0;">
+                            Ein Administrator hat ein Konto für Sie in ARIS angelegt.<br>
+                            Bitte aktivieren Sie Ihr Konto, um Zugriff zu erhalten und Ihr persönliches Passwort festzulegen.
+                        </p>
+
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 30px 0;">
+                            <tr>
+                                <td align="center">
+                                    <a th:href="${magicLinkUrl}" style="background-color: #0052cc; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 16px; display: inline-block;">Konto jetzt aktivieren</a>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="margin: 0 0 10px 0; font-size: 14px; color: #666666;">
+                            Dieser Link ist aus Sicherheitsgründen nur <strong>24 Stunden</strong> gültig.
+                        </p>
+                        <p style="margin: 0; font-size: 14px; color: #666666;">
+                            Falls der Button nicht funktioniert, kopieren Sie bitte den folgenden Link in Ihren Browser:
+                        </p>
+                        <p style="margin: 5px 0 0 0; font-size: 12px; color: #0052cc; word-break: break-all;">
+                            <a th:href="${magicLinkUrl}" th:text="${magicLinkUrl}" style="color: #0052cc; text-decoration: underline;">https://aris.salk.at/...</a>
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td style="background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #eeeeee;">
+                        <p style="margin: 0; font-size: 12px; color: #999999;">
+                            Viele Grüße<br>Ihr SALK Infekt Kompass Team
+                        </p>
+                        <p style="margin: 10px 0 0 0; font-size: 11px; color: #bbbbbb;">
+                            Diese E-Mail wurde automatisch generiert. Bitte antworten Sie nicht darauf.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

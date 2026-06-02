@@ -1,0 +1,15 @@
+meta {
+  name: Get Sliblings Of Department
+  type: http
+  seq: 11
+}
+
+get {
+  url: http://localhost:8080/api/departments/3/siblings
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

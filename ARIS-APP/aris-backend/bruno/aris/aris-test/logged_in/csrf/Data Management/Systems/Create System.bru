@@ -1,0 +1,22 @@
+meta {
+  name: Create System
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/systems
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name" : "Leber",
+    "comment": "Kommentar"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

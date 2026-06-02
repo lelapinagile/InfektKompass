@@ -1,0 +1,16 @@
+﻿meta {
+  name: GetUserAtRev
+  type: http
+  seq: 40
+}
+
+get {
+  url: https://example.com/api/audit/users/1/revision/2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

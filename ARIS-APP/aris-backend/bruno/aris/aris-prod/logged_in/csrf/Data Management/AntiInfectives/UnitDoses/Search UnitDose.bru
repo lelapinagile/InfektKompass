@@ -1,0 +1,33 @@
+﻿meta {
+  name: Search UnitDose
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://example.com/api/unit_doses/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "name",
+    "ascending": true,
+    "useOrLogic": false,
+    
+    "name": "",
+    "adultDose": "",
+    "highDose": "",
+    "comment": "",
+    "route": "",
+    "activeIngredient": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

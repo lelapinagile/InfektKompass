@@ -1,0 +1,66 @@
+/* src/styles/admin.dashboard.module.css */
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+@media (min-width: 768px) {
+  .dashboardGrid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+}
+
+.cardContent {
+  padding: 20px;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--uk-blue);
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.sectionDescription {
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--gray-text);
+}
+
+.linkGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.dashboardLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--gray-text);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.dashboardLink:hover {
+  background: var(--white);
+  border-color: var(--uk-blue);
+  color: var(--uk-blue);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transform: translateX(4px);
+}
+
+.arrow {
+  font-size: 1.2rem;
+  font-weight: bold;
+}

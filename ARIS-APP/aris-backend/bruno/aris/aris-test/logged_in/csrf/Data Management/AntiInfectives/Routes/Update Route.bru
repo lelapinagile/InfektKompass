@@ -1,0 +1,21 @@
+meta {
+  name: Update Route
+  type: http
+  seq: 3
+}
+
+put {
+  url: http://localhost:8080/api/routes/2
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "p.o."
+  }
+}
+
+settings {
+  encodeUrl: true
+}

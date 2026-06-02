@@ -1,0 +1,34 @@
+meta {
+  name: Search Type Names
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/types/search/names
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "name",
+    "ascending": true,
+    "useOrLogic": false,
+    
+    "name": "atem",
+    "superdivisionId": "",
+    "diagnosis": "",
+    "isRoot": true,
+    "SystemId": "1",
+    "eventId": "1",
+    "duration": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

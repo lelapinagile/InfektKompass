@@ -1,0 +1,24 @@
+meta {
+  name: Update Treatment
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/api/treatments/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "typeId": 1,
+    "rank": 1,
+    "comment": "Nur bei Schlauheit"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

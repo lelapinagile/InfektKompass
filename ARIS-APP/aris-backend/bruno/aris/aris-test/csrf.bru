@@ -1,0 +1,15 @@
+meta {
+  name: csrf
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8080/api/auth/csrf
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

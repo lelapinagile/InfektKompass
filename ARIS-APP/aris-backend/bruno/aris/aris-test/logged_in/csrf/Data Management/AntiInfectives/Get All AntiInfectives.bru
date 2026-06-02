@@ -1,0 +1,15 @@
+meta {
+  name: Get All AntiInfectives
+  type: http
+  seq: 10
+}
+
+get {
+  url: http://localhost:8080/api/anti_infectives
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

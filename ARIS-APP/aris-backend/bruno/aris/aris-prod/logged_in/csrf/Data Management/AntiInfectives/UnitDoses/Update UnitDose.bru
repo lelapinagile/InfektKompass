@@ -1,0 +1,31 @@
+﻿meta {
+  name: Update UnitDose
+  type: http
+  seq: 4
+}
+
+put {
+  url: https://example.com/api/unit_doses/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "antiInfectivesId": 3,
+    "name": "Standard Oral Dose",
+    "adultDose": "500mg every 8 hours",
+    "highDose": "1g every 8 hours for severe infections",
+    "comment": "Take with food to minimize GI upset",
+    "routes": [
+      {
+        "id": 1
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

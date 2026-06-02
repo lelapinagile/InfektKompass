@@ -1,0 +1,30 @@
+﻿meta {
+  name: Generate CategoryRestrictors Report
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/reports/generate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "templateName": "combined_clinical_report",
+    "fileName": "Staph_Treatment_Review_2026.pdf",
+  
+    "categoryRestrictorFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

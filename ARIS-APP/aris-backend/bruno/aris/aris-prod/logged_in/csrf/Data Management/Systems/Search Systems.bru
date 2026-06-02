@@ -1,0 +1,29 @@
+﻿meta {
+  name: Search Systems
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://example.com/api/systems/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 5,
+    "sortBy": "name",
+    "ascending": true,
+    "useOrLogic": false,
+    
+    "name": "",
+    "comment": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

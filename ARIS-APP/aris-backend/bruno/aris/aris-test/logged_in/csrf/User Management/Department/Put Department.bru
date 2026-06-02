@@ -1,0 +1,23 @@
+meta {
+  name: Put Department
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:8080/api/departments/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Mohi",
+    "comment": "Handles recruitment, employee relations, and training."
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

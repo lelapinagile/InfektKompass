@@ -1,0 +1,309 @@
+.body {
+  padding: 15px;
+  background-color: var(--bg-gray);
+  min-height: 100vh;
+  font-family: inherit;
+  color: var(--gray-text);
+}
+
+@media (min-width: 768px) {
+  .body { padding: 40px; }
+}
+
+.navBar {
+  display: flex;
+  gap: 10px;
+  background: var(--white);
+  padding: 0 15px;
+  border-bottom: 2px solid var(--uk-blue);
+  margin-bottom: 25px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--gray-text);
+  padding: 15px 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.navLink:hover { color: var(--uk-blue); }
+
+/* Common Buttons */
+.btn {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.primaryBtn { background: var(--uk-blue); color: var(--white); }
+.secondaryBtn { background: var(--salk-green); color: var(--white); }
+.dangerBtn { background: var(--white); color: var(--danger); border: 1px solid var(--danger); }
+
+/* Common Card */
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+/* Common Inputs */
+.input {
+  padding: 12px;
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--uk-blue);
+  box-shadow: 0 0 0 2px rgba(0, 80, 158, 0.1);
+}
+
+/* Table Wrapper */
+.tableWrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 14px;
+  background: #f8fafc;
+  color: var(--uk-blue);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid #edf2f7;
+  vertical-align: middle;
+}
+
+/* ─── Pagination ─────────────────────────────────────────────────────────── */
+.paginationBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--white);
+  border-top: 1px solid var(--border-color);
+  border-radius: 0 0 12px 12px;
+}
+
+.paginationGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paginationLabel {
+  font-size: 0.85rem;
+  color: var(--gray-text);
+  white-space: nowrap;
+}
+
+.paginationSelect {
+  padding: 6px 10px;
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.paginationInfo {
+  font-size: 0.85rem;
+  color: var(--gray-text);
+  white-space: nowrap;
+}
+
+.paginationTotal {
+  color: var(--light-gray);
+}
+
+.searchBar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.searchInput {
+  flex: 1;
+  max-width: 320px;
+  padding: 10px;
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--uk-blue);
+  box-shadow: 0 0 0 2px rgba(0, 80, 158, 0.1);
+}
+
+.body {
+  padding: 15px;
+  background-color: var(--bg-gray);
+  min-height: 100vh;
+  font-family: inherit;
+  color: var(--gray-text);
+}
+
+@media (min-width: 768px) {
+  .body { padding: 40px; }
+}
+
+/* --- Navigation Styles --- */
+.navContainer {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px;
+  background: var(--white);
+  border-bottom: 2px solid var(--uk-blue);
+  margin-bottom: 25px;
+  gap: 15px;
+  overflow-x: auto;
+}
+
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+@media (max-width: 768px) {
+  .navGroup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+  }
+}
+
+.navGroupTitle {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-width: 160px;
+}
+
+.navLinksWrapper {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--gray-text);
+  padding: 5px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.navLink:hover, .navLinkActive {
+  color: var(--uk-blue);
+  border-bottom-color: var(--uk-blue);
+}
+
+/* --- Common UI --- */
+.btn {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.primaryBtn { background: var(--uk-blue); color: var(--white); }
+.secondaryBtn { background: var(--salk-green); color: var(--white); }
+.dangerBtn { background: var(--white); color: var(--danger); border: 1px solid var(--danger); }
+.neutralBtn { background: var(--white); border: 1px solid var(--light-gray); color: var(--gray-text); }
+
+.input {
+  padding: 10px;
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 14px;
+  background: #f8fafc;
+  color: var(--uk-blue);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid #edf2f7;
+  vertical-align: middle;
+}

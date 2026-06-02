@@ -1,0 +1,39 @@
+meta {
+  name: Update Type Full
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:8080/api/types/16/full
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Freakburger",
+    "comment": "Infection that inflames air sacs in one or both lungs.",
+    "duration": "7-10 days",
+    "diagnosis": "Chest X-ray, Blood tests",
+    "eventTypeId": 1,
+    "systemIds": [
+      1
+    ],
+    "parentTypeId": null,
+    "commonPathogens": [
+      {
+        "id": 1,
+        "name": "Streptococcus pneumoniae"
+      },
+      {
+        "id": 2,
+        "name": "Haemophilus influenzae"
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

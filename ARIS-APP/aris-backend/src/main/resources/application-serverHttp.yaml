@@ -1,0 +1,121 @@
+spring:
+  application:
+    name: aris-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+      org:
+        hibernate:
+          envers:
+            default_schema: audit
+            audit_table_suffix: _AUD
+            revision_field_name: REV
+            revision_type_field_name: REV_TYPE
+            audit_strategy: org.hibernate.envers.strategy.ValidityAuditStrategy
+            store_data_at_delete: true
+            revision_on_collection_change: true
+
+  modulith:
+    named:
+      interfaces: true
+    actuator:
+      modules:
+        require-authentication: true
+
+  mail:
+    host: ${MAIL_HOST:smtp.ionos.de}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+mail:
+  from: ${MAIL_FROM:${MAIL_USERNAME}}
+  disabled: ${MAIL_DISABLED:false}
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+        same-site: lax
+        name: ID
+
+security:
+  remember-me-key: ${REMEMBER_ME_KEY}
+
+frontend:
+  origin: ${DOMAIN_NAME}
+
+magic-link:
+  ttl-hours:
+    onboarding: 24
+    reset: 2
+
+mfa:
+  required: ${MFA_REQUIRED:false}
+  totp:
+    issuer: SALK Infekt Kompass
+    encryption-key: ${MFA_TOTP_ENCRYPTION_KEY}
+  webauthn:
+    rp-id: ${MFA_WEBAUTHN_RP_ID}
+    rp-name: ${MFA_WEBAUTHN_RP_NAME:SALK Infekt Kompass}
+    allowed-origins:
+      - ${MFA_WEBAUTHN_ALLOWED_ORIGIN}
+
+logging:
+  level:
+    org.springframework.security: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - prometheus
+
+admin:
+  bootstrap:
+    email: ${ADMIN_EMAIL:admin@salk_infekt_kompass.local}
+    firstname: ${ADMIN_FIRSTNAME:System}
+    lastname: ${ADMIN_LASTNAME:Administrator}
+    password: ${ADMIN_PASSWORD}
+
+report:
+  max-rows: 2000
+  max-concurrent: 4
+
+backup:
+  enabled: ${BACKUP_ENABLED:true}
+  cron: ${BACKUP_CRON:0 0 2 * * *}
+  retention-count: ${BACKUP_RETENTION_COUNT:14}
+  dir: /backups
+
+audit:
+  retention-days: ${AUDIT_RETENTION_DAYS:365}
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false

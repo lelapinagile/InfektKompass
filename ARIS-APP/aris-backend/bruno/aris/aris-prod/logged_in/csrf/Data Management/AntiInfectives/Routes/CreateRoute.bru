@@ -1,0 +1,22 @@
+﻿meta {
+  name: CreateRoute
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/routes
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "p.o."
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

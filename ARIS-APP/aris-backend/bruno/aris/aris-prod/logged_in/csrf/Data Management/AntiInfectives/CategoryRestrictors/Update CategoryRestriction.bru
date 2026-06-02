@@ -1,0 +1,23 @@
+﻿meta {
+  name: Update CategoryRestriction
+  type: http
+  seq: 3
+}
+
+put {
+  url: https://example.com/api/categoryrestrictors/2
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "color": "Blue",
+    "description": "Freakberger"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

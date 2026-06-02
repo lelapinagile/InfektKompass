@@ -1,0 +1,32 @@
+meta {
+  name: Search User
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/users/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "userId",
+    "ascending": true,
+    "useOrLogic": false,
+    
+    "firstname": "",
+    "lastname": "",
+    "email": "",
+    "roleId": "",
+    "permissionId": ""
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

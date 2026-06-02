@@ -1,0 +1,16 @@
+﻿meta {
+  name: GetPermissionAtRev
+  type: http
+  seq: 30
+}
+
+get {
+  url: https://example.com/api/audit/permissions/1/revision/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

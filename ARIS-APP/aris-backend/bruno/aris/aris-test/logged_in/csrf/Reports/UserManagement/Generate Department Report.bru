@@ -1,0 +1,30 @@
+meta {
+  name: Generate Department Report
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/reports/generate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "templateName": "combined_clinical_report",
+    "fileName": "Staph_Treatment_Review_2026.pdf",
+    
+    "departmentFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

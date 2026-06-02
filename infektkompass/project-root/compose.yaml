@@ -1,0 +1,135 @@
+services:
+  aris-db:
+    image: postgres:16
+    container_name: aris-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - aris-data:/var/lib/postgresql/data
+      - ./backups:/backups
+    networks:
+      - aris-network
+
+  init-backups:
+    image: alpine
+    command: ["chmod", "777", "/backups"]
+    volumes:
+      - ./backups:/backups
+    restart: "no"
+
+  aris-backend:
+    build: ./backend
+    container_name: aris-backend
+    restart: unless-stopped
+    depends_on:
+      aris-db:
+        condition: service_healthy
+      init-backups:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          memory: ${BACKEND_MEMORY_LIMIT:-1024M}
+        reservations:
+          memory: ${BACKEND_MEMORY_RESERVATION:-512M}
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75.0"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://aris-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      MAIL_HOST: ${MAIL_HOST:-smtp.ionos.de}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      DOMAIN_NAME: ${DOMAIN_NAME}
+      REMEMBER_ME_KEY: ${REMEMBER_ME_KEY}
+      MFA_REQUIRED: ${MFA_REQUIRED}
+      MFA_TOTP_ENCRYPTION_KEY: ${MFA_TOTP_ENCRYPTION_KEY}
+      MFA_WEBAUTHN_RP_ID: ${MFA_WEBAUTHN_RP_ID}
+      MFA_WEBAUTHN_RP_NAME: ${MFA_WEBAUTHN_RP_NAME}
+      MFA_WEBAUTHN_ALLOWED_ORIGIN: ${MFA_WEBAUTHN_ALLOWED_ORIGIN}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_FIRSTNAME: ${ADMIN_FIRSTNAME}
+      ADMIN_LASTNAME: ${ADMIN_LASTNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      BACKUP_ENABLED: ${BACKUP_ENABLED:-true}
+      BACKUP_CRON: ${BACKUP_CRON:-0 0 2 * * *}
+      BACKUP_RETENTION_COUNT: ${BACKUP_RETENTION_COUNT:-14}
+      AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-365}
+      MAIL_DISABLED: ${MAIL_DISABLED:-false}
+    volumes:
+      - ./backups:/backups
+    networks:
+      - aris-network
+
+  aris-frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_INTERNAL_URL: ${BACKEND_INTERNAL_URL:-http://aris-backend:8080}
+    container_name: aris-frontend
+    restart: unless-stopped
+    depends_on:
+      - aris-backend
+    ports:
+      - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          memory: ${FRONTEND_MEMORY_LIMIT:-512M}
+        reservations:
+          memory: ${FRONTEND_MEMORY_RESERVATION:-256M}
+    environment:
+      NODE_ENV: production
+      BACKEND_INTERNAL_URL: http://aris-backend:8080
+    networks:
+      - aris-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - aris-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - aris-network
+
+volumes:
+  aris-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  aris-network:
+    driver: bridge

@@ -1,0 +1,29 @@
+meta {
+  name: Page AntiInfectives
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8080/api/anti_infectives/search/page
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "activeIngredient",
+    "ascending": true,
+    "useOrLogic": false,
+    
+    "activeIngredient": "",
+    "route": "",
+    "unitDose": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}

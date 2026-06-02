@@ -1,0 +1,16 @@
+﻿meta {
+  name: AddTypeToParent
+  type: http
+  seq: 9
+}
+
+put {
+  url: https://example.com/api/types/2/parent/5
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

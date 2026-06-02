@@ -1,0 +1,35 @@
+meta {
+  name: Search Type
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/types/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "name",
+    "ascending": true,
+    "useOrLogic": false,
+    
+    "name": "",
+    "superdivisionId": "",
+    "eventTypeId": "2",
+    "diagnosis": "",
+    "isRoot": true,
+    "systemId": "1",
+    "eventId": "1",
+    "duration": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

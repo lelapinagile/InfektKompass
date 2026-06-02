@@ -1,0 +1,23 @@
+﻿meta {
+  name: verify
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://example.com/api/auth/verify
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "test.user@example.com",
+    "code" : "443514"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

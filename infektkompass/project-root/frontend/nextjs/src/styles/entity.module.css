@@ -1,0 +1,1304 @@
+/* entity.module.css – entity list page (mirrors antiInfectives style) */
+
+.pageEnter {
+  animation: pageEnter 220ms ease both;
+}
+
+.pageLeave {
+  animation: pageLeave 180ms ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageLeave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ─── Toolbar: search + system switcher ───────────────────────────── */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .toolbar .searchWrapper {
+    flex: 1;
+  }
+}
+
+.searchWrapper {
+  flex: 1;
+}
+
+/* ─── Event-type toggle buttons ───────────────────────────────────── */
+.toggleBar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.toggleBtn {
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  background: var(--white);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggleBtn:hover {
+  border-color: var(--uk-blue);
+  color: var(--uk-blue);
+}
+
+.toggleBtn.activeToggle {
+  background: var(--uk-blue);
+  border-color: var(--uk-blue);
+  color: var(--white);
+}
+
+/* ─── Content area ────────────────────────────────────────────────── */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ─── Entity card grid ────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ─── Entity card ─────────────────────────────────────────────────── */
+.entityCard {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  min-height: 120px;
+  cursor: pointer;
+}
+
+.entityCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--uk-blue);
+}
+
+.entityCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.entityName {
+  margin: 0;
+  color: var(--uk-blue);
+  font-size: 1.1rem;
+  line-height: 1.3;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.entityCardFooter {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--uk-blue);
+  border-top: 1px solid var(--bg-gray);
+}
+
+/* ─── Empty / loading state ───────────────────────────────────────── */
+.noResults {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  background: var(--bg-gray);
+  border-radius: var(--radius-lg);
+}
+
+/* ─── Pagination ──────────────────────────────────────────────────── */
+.paginationBar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  background: var(--white);
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: 2rem;
+}
+
+@media (min-width: 600px) {
+  .paginationBar {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.paginationGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.paginationLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sizeSelect {
+  width: auto !important;
+  padding: 0.4rem 2rem 0.4rem 0.8rem !important;
+  font-size: 0.9rem !important;
+  height: auto !important;
+}
+
+.pageInfo {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  min-width: 110px;
+  text-align: center;
+}
+
+/* ─── Dropdown selects (system + event-type) ─────────────────────── */
+.dropdownSelect {
+  min-width: 180px;
+  width: auto !important;
+}
+
+/* ─── System switcher select (legacy alias) ──────────────────────── */
+.systemSelect {
+  min-width: 220px;
+}
+
+/* ─── Detail page ────────────────────────────────────────────────── */
+
+.detailLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Section card */
+.detailSection {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.detailSectionTitle {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--uk-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--bg-gray);
+}
+
+/* Key-value rows inside detail cards */
+.detailRow {
+  display: flex;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--bg-gray);
+  font-size: 0.95rem;
+  align-items: flex-start;
+}
+
+.detailRow:last-child {
+  border-bottom: none;
+}
+
+.detailKey {
+  flex: 0 0 140px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.detailValue {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* Pill chips (pathogens, systems) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  background: var(--light-blue);
+  color: var(--uk-blue);
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ─── Treatment cards ────────────────────────────────────────────── */
+.treatmentCard {
+  background: var(--bg-gray);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.treatmentCard:last-child {
+  margin-bottom: 0;
+}
+
+.treatmentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.rankBadge {
+  background: var(--uk-blue);
+  color: var(--white);
+  border-radius: 9999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.treatmentComment {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* MedDose table */
+.medDoseWrapper {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-height: 16rem;
+}
+
+.medDoseTable {
+  min-width: 100%;
+  width: max-content;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.medDoseTable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  padding: 0.4rem 0.75rem;
+  background: var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.medDoseTable td {
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.medDoseTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* ─── Children tree ──────────────────────────────────────────────── */
+.treeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.treeItem {
+  margin-bottom: 0.25rem;
+}
+
+.treeItemLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--uk-blue);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+
+.treeItemLink:hover {
+  background: var(--light-blue);
+}
+
+.treeNested {
+  margin-left: 1.5rem;
+  border-left: 2px solid var(--border-color);
+  padding-left: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.emptyHint {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ─── Section header row (title + add button) ────────────────────── */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--bg-gray);
+}
+
+.sectionHeaderTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--uk-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.addBtn {
+  background: transparent;
+  color: var(--uk-blue);
+  border: 2px solid var(--uk-blue);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.addBtn:hover {
+  background: var(--uk-blue);
+  color: var(--white);
+}
+
+/* ─── Shared modal shell ─────────────────────────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+  padding: 1rem;
+}
+
+.modalOverlayLeave {
+  animation: modalOverlayLeave 220ms ease both;
+}
+
+.modalBox {
+  background: var(--white);
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.15s ease-out;
+}
+
+.modalBoxLeave {
+  animation: modalBoxLeave 220ms ease both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalOverlayLeave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalBoxLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.modalHeader {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--uk-blue);
+  font-weight: 700;
+  word-break: break-word;
+  min-width: 0;
+  flex: 1;
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-primary);
+  padding: 0;
+}
+
+.modalContent {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modalFooter {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.modalFooterActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modalFormGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.modalCancelBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.4rem;
+  background: transparent;
+  color: var(--uk-blue);
+  border: 2px solid var(--uk-blue);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modalCancelBtn:hover {
+  background: var(--uk-blue);
+  color: var(--white);
+}
+
+.modalSubmitBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.4rem;
+  background: var(--uk-blue);
+  color: var(--white);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modalSubmitBtn:hover {
+  background: var(--uk-blue-hover);
+}
+
+.modalSubmitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Treatment modal: medication rows ───────────────────────────── */
+.medSection {
+  margin-top: 1rem;
+}
+
+.medSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--bg-gray);
+}
+
+.medSectionTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--uk-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.addMedBtn {
+  background: transparent;
+  color: var(--uk-blue);
+  border: 2px solid var(--uk-blue);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.addMedBtn:hover {
+  background: var(--uk-blue);
+  color: var(--white);
+}
+
+.medRow {
+  background: var(--bg-gray);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.medRow:last-child {
+  margin-bottom: 0;
+}
+
+.medRowHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.medRowGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.removeMedBtn {
+  background: #fff0f0;
+  color: var(--danger);
+  border: 1px solid #fed7d7;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.removeMedBtn:hover {
+  background: #fed7d7;
+}
+
+/* ─── Anti-infective combobox ────────────────────────────────────── */
+.aiDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  z-index: 10000;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.aiDropdownItem {
+  text-align: left;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.12s;
+}
+
+.aiDropdownItem:hover {
+  background: var(--light-blue);
+  color: var(--uk-blue);
+}
+
+.aiDropdownHint {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ─── Inline tree-node add-subtype button ────────────────────────── */
+.treeNodeAddBtn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  padding: 0 0.35rem;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: all 0.15s;
+  margin-left: 0.35rem;
+  white-space: nowrap;
+}
+
+.treeNodeAddBtn:hover {
+  border-color: var(--uk-blue);
+  color: var(--uk-blue);
+  background: var(--light-blue);
+}
+
+/* ─── Small edit button (used on section headers, treatment cards) ── */
+.editBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.editBtn:hover {
+  border-color: var(--uk-blue);
+  color: var(--uk-blue);
+}
+
+/* ─── Checkbox list (system selection in modals) ─────────────────── */
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-gray);
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkItem input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--uk-blue);
+}
+
+/* ─── Treatment header action bar ────────────────────────────────── */
+.treatmentActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* ─── Expandable sub-type accordion ─────────────────────────────── */
+.subtypeAccordionItem {
+  list-style: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.subtypeAccordionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.1rem 0.75rem 0.1rem 0;
+  background: var(--bg-gray);
+  gap: 0.5rem;
+}
+
+.subtypeToggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  border-radius: var(--radius-md);
+  transition: background 0.15s;
+}
+
+.subtypeToggleBtn:hover {
+  background: var(--light-blue);
+}
+
+.subtypeToggleArrow {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  width: 0.9rem;
+  display: inline-block;
+  cursor: pointer;
+  padding: 0.3rem;
+  margin: -0.3rem;
+}
+
+.subtypeToggleName {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--uk-blue);
+}
+
+.subtypeHeaderActions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.subtypeAccordionBody {
+  padding: 1rem 1rem 0.75rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--white);
+}
+
+.subtypeMeta {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.subtypeTreatmentsSection {
+  margin-bottom: 1rem;
+}
+
+.subtypeSectionLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin: 0 0 0.5rem;
+}
+
+.subtypeChildren {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bg-gray);
+}
+
+/* ─── Breadcrumb nav ─────────────────────────────────────────────── */
+.breadcrumb {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.breadcrumbCurrent {
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+/* ─── Page header action group ───────────────────────────────────── */
+.headerActions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* ─── Subtype children section header ────────────────────────────── */
+.subtypeChildrenHeader {
+  margin-bottom: 0.5rem;
+}
+
+.subtypeChildrenTitle {
+  margin: 0;
+}
+
+/* ─── Smaller add button variant (sub-type accordion) ────────────── */
+.subtypeAddBtn {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+}
+
+/* ─── Table comment cell ─────────────────────────────────────────── */
+.tableCommentCell {
+  color: var(--text-secondary);
+}
+
+/* ─── Modal: form group spanning full grid width ─────────────────── */
+.formGroupFull {
+  grid-column: 1 / -1;
+}
+
+/* ─── Modal: loading hint ────────────────────────────────────────── */
+.loadingHint {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* ─── Modal: inline error text ───────────────────────────────────── */
+.errorText {
+  color: var(--danger);
+  font-weight: 600;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ─── Modal title subtitle ───────────────────────────────────────── */
+.modalTitleSubtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ─── Pathogen combobox wrapper ──────────────────────────────────── */
+.pathogenCombobox {
+  position: relative;
+}
+
+/* ─── Chips row with bottom margin ──────────────────────────────── */
+.chipsWithMargin {
+  margin-bottom: 0.4rem;
+}
+
+/* ─── Interactive chip button (removable tag) ────────────────────── */
+.chipBtn {
+  background: var(--light-blue);
+  color: var(--uk-blue);
+  border: none;
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ─── Dropdown item with top divider (e.g. "Create new") ─────────── */
+.dropdownItemBordered {
+  border-top: 1px solid var(--border-color);
+  font-weight: 600;
+}
+
+/* ─── Inline secondary note inside a label ───────────────────────── */
+.systemsNote {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* ─── Medication rank inline flex wrapper ────────────────────────── */
+.medRankInline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── Medication rank inline label ───────────────────────────────── */
+.medRankInlineLabel {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ─── Narrow rank number input ───────────────────────────────────── */
+.rankInput {
+  width: 4.5rem;
+}
+
+/* ─── Inline field validation error ─────────────────────────────── */
+.fieldErrorText {
+  color: var(--danger);
+  font-size: 0.82rem;
+  margin-top: 0.2rem;
+  display: block;
+}
+
+/* ─── Search row: name + AND/OR + pathogen ───────────────────────── */
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.searchRow .searchWrapper {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ─── Filter row: system dropdown + event type + include sub-types ── */
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ─── AND/OR inline toggle ───────────────────────────────────────── */
+.logicToggle {
+  flex-shrink: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  background: var(--white);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.04em;
+}
+
+.logicToggleAnd {
+  border-color: var(--uk-blue);
+  color: var(--uk-blue);
+}
+
+.logicToggleOr {
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+
+/* ─── Pathogen filter combobox wrapper ───────────────────────────── */
+.pathogenFilter {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ─── Selected pathogen chip in filter bar ───────────────────────── */
+.selectedPathogenChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--light-blue);
+  color: var(--uk-blue);
+  border: 1px solid var(--uk-blue);
+  border-radius: 9999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chipClearBtn {
+  background: none;
+  border: none;
+  color: var(--uk-blue);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.chipClearBtn:hover {
+  color: var(--danger);
+}
+
+/* ─── Include sub-types toggle label ────────────────────────────── */
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.toggleCheckbox {
+  accent-color: var(--uk-blue);
+  cursor: pointer;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ─── Tree + detail split layout ────────────────────────────────── */
+.treeEntityLayout {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* ─── Tree sidebar ───────────────────────────────────────────────── */
+.treeSidebar {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.treeSidebarOpen {
+  width: 240px;
+  min-width: 160px;
+}
+
+.treeSidebarClosed {
+  width: 240px;
+  min-width: 160px;
+}
+
+.treeSidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.treeSidebarClosed .treeSidebarHeader {
+  border-bottom: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.treeSidebarLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.treeToggleBtn {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.2rem 0.45rem;
+  font-size: 0.6rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.treeToggleBtn:hover {
+  background: var(--light-blue);
+  color: var(--uk-blue);
+  border-color: var(--uk-blue);
+}
+
+.treePanelContent {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 0.5rem 0 0;
+  box-shadow: var(--shadow-sm);
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.treeAddSubtypeRow {
+  padding: 0.5rem 0.75rem 0.75rem;
+  border-top: 1px solid var(--bg-gray);
+  margin-top: 0.25rem;
+}
+
+/* ─── Tree node button ───────────────────────────────────────────── */
+.treeNodeBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  transition: background 0.12s;
+}
+
+.treeNodeBtn:hover {
+  background: var(--bg-gray);
+}
+
+.treeNodeSelected {
+  background: var(--light-blue) !important;
+  color: var(--uk-blue);
+  font-weight: 700;
+}
+
+/* ─── Detail panel (right of tree) ──────────────────────────────── */
+.nodeDetailPanel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Non-root node panel header ────────────────────────────────── */
+.nodePanelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-gray);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.nodePanelTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--uk-blue);
+  word-break: break-word;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ─── Mobile overrides ───────────────────────────────────────────── */
+@media (max-width: 639px) {
+  /* Tree: stack vertically on mobile */
+  .treeEntityLayout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .treeSidebarOpen,
+  .treeSidebarClosed {
+    width: 100%;
+    min-width: unset;
+  }
+
+
+  .treePanelContent {
+    max-height: 240px;
+  }
+
+  /* Search toolbar: stack items on narrow screens */
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchRow .searchWrapper {
+    width: 100%;
+  }
+
+  .pathogenFilter {
+    width: 100%;
+  }
+
+  .logicToggle {
+    align-self: flex-start;
+  }
+
+  /* Filter row: allow dropdowns to shrink */
+  .dropdownSelect {
+    min-width: 0 !important;
+    flex: 1;
+  }
+
+  .filterRow {
+    flex-wrap: wrap;
+  }
+}

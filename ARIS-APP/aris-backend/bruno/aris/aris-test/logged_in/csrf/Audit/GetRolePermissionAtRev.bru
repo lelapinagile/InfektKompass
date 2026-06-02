@@ -1,0 +1,16 @@
+meta {
+  name: GetRolePermissionAtRev
+  type: http
+  seq: 34
+}
+
+get {
+  url: http://localhost:8080/api/audit/role_permissions/1/revision/100
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

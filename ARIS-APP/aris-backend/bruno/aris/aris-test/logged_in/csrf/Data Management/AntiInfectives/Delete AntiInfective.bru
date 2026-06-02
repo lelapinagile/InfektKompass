@@ -1,0 +1,15 @@
+meta {
+  name: Delete AntiInfective
+  type: http
+  seq: 7
+}
+
+delete {
+  url: http://localhost:8080/api/anti_infectives/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

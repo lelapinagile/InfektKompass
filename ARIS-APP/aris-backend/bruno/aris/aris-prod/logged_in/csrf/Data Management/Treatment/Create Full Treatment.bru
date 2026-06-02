@@ -1,0 +1,38 @@
+﻿meta {
+  name: Create Full Treatment
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://example.com/api/treatments/full
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "typeId": 1,
+    "rank": 1,
+    "comment": "Nur bei Gscheidheit",
+    "medDoses": [
+      {
+        "antiInfectivesId": 1,
+        "dose": "100 Tricks pro sekunde",
+        "rank": 1,
+        "comment": "von 0 auf 111!"
+      },
+      {
+        "antiInfectivesId": 1,
+        "dose": "1000 Tricks pro sekunde",
+        "rank": 1,
+        "comment": "von 0 auf 1111!"
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

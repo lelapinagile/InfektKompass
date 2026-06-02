@@ -1,0 +1,23 @@
+meta {
+  name: Update System
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:8080/api/systems/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name" : "Leber",
+    "comment": "Prost!"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

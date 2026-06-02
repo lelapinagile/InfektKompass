@@ -1,0 +1,25 @@
+﻿meta {
+  name: register copy
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://example.com/api/auth/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "test.user@example.com",
+    "firstName": "Test",
+    "lastName": "User",
+    "password": "sigmaligma"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

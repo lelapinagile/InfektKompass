@@ -1,0 +1,16 @@
+meta {
+  name: GetUnitDoseAtRev
+  type: http
+  seq: 27
+}
+
+get {
+  url: http://localhost:8080/api/audit/unit_doses/1/revision/1000
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

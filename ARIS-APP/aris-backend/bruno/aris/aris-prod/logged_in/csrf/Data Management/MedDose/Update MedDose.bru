@@ -1,0 +1,26 @@
+﻿meta {
+  name: Update MedDose
+  type: http
+  seq: 2
+}
+
+put {
+  url: https://example.com/api/med_doses/21
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "antiInfectivesId": 1,
+    "treatmentId": 1,
+    "dose": "0 Tricks pro sekunde",
+    "rank": 1,
+    "comment": "von 111 auf 0!"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

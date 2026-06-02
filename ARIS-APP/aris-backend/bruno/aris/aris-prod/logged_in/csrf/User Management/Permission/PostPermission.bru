@@ -1,0 +1,23 @@
+﻿meta {
+  name: PostPermission
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/permission
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "DelData",
+    "description": "This user can delete Data"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

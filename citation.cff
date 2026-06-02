@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use Infekt Kompass, please cite it as below.
+title: Infekt Kompass
+abstract: An app to bring infectious diseases guidelines to the clinician
+authors:
+  - family-names: Spreitzer
+    given-names: Elias
+  - family-names: Staufer
+    given-names: David
+  - family-names: Schnöll
+    given-names: Michael
+  - family-names: Schlager
+    given-names: Lukas
+license: MPL-2.0
+date-released: 2026-06-03
+version: 1.0.0

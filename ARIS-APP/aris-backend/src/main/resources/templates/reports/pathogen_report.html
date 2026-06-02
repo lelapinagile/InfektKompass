@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style type="text/css">
+        @page {
+            size: A4 landscape;
+            margin: 0.5cm;
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-family: Arial, sans-serif;
+                font-size: 8pt;
+            }
+        }
+
+        body { font-family: Arial, sans-serif; font-size: 8.5pt; color: #333; line-height: 1.2; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; }
+
+        th {
+            background-color: #d9e1f2;
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        td {
+            border: 0.25pt solid #999;
+            padding: 6px;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        .group-divider { border-bottom: 2.0pt solid #000 !important; }
+        .page-break { page-break-before: always; }
+        h2 { text-align: center; margin-top: 10px; margin-bottom: 10px; color: #2c3e50; }
+        .section-title { text-align: left; border-bottom: 2px solid #27ae60; padding-bottom: 5px; color: #27ae60; }
+    </style>
+    <th:block th:if="${preview}">
+    <style type="text/css">
+        @page { size: auto; margin: 0; }
+        body { width: 100%; font-size: 9pt; }
+        .page-break { page-break-before: auto; }
+    </style>
+    </th:block>
+</head>
+<body>
+
+<h2>Pathogen Report</h2>
+
+<!-- ==================== COMMON PATHOGENS ==================== -->
+<th:block th:if="${pathogens != null and !pathogens.isEmpty()}">
+<h2 class="section-title">Common Pathogens</h2>
+<table style="width: 60%">
+    <thead>
+    <tr>
+        <th style="width: 15%">ID</th>
+        <th style="width: 85%">Name</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="bug : ${pathogens}">
+        <td th:text="${bug.id}" style="text-align: center;"></td>
+        <td th:text="${bug.name}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+<!-- ==================== SYSTEMS ==================== -->
+<th:block th:if="${systems != null and !systems.isEmpty()}">
+<div class="page-break"></div>
+<h2 class="section-title">Systems</h2>
+<table style="width: 70%">
+    <thead>
+    <tr>
+        <th style="width: 15%">ID</th>
+        <th style="width: 45%">Name</th>
+        <th style="width: 40%">Comment</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="sys : ${systems}">
+        <td th:text="${sys.id}" style="text-align: center;"></td>
+        <td th:text="${sys.name}"></td>
+        <td th:text="${sys.comment}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+<!-- ==================== EVENT TYPES ==================== -->
+<th:block th:if="${events != null and !events.isEmpty()}">
+<div class="page-break"></div>
+<h2 class="section-title">Event Types</h2>
+<table style="width: 80%">
+    <thead>
+    <tr>
+        <th style="width: 15%">ID</th>
+        <th style="width: 45%">Name</th>
+        <th style="width: 40%">Comment</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="evt : ${events}">
+        <td th:text="${evt.id}" style="text-align: center;"></td>
+        <td th:text="${evt.name}"></td>
+        <td th:text="${evt.comment}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+meta {
+  name: TOTP Verify Setup
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/auth/mfa/totp/verify-setup
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "code": "550230"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

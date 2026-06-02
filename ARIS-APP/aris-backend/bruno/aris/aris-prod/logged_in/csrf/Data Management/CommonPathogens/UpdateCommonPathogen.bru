@@ -1,0 +1,22 @@
+﻿meta {
+  name: UpdateCommonPathogen
+  type: http
+  seq: 4
+}
+
+put {
+  url: https://example.com/api/common_pathogens/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "asd"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

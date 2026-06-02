@@ -1,0 +1,21 @@
+meta {
+  name: UpdateCommonPathogen
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/api/common_pathogens/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "asd"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

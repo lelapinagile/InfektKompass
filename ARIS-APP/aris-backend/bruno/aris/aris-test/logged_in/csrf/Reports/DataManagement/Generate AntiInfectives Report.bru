@@ -1,0 +1,32 @@
+meta {
+  name: Generate AntiInfectives Report
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:8080/api/reports/generate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "templateName": "combined_clinical_report",
+    "fileName": "Staph_Treatment_Review_2026.pdf",
+    "antiInfectiveFilters": {
+      "page": 0,
+      "size": 10,
+      "sortBy": "activeIngredient",
+      "ascending": true,
+      "activeIngredient": "",
+      "route": "",
+      "useOrLogic": false
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Create EventType
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/event_types
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Prophylaxe",
+    "comment": "Birne"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

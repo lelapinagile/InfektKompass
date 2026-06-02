@@ -1,0 +1,80 @@
+/* src/styles/admin.routes.module.css */
+
+.wrapper {
+  width: 100%;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: var(--white);
+  padding: 25px;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid var(--border-color);
+  border-bottom: 2px solid var(--uk-blue);
+}
+
+@media (min-width: 768px) {
+  .formRow {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.inputContainer {
+  flex: 1;
+}
+
+.label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--uk-blue);
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .buttonGroup {
+    width: 100%;
+  }
+  .buttonGroup button {
+    flex: 1;
+  }
+}
+
+.listArea {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.idColumn {
+  width: 80px;
+}
+
+.actionColumn {
+  width: 150px;
+  text-align: right;
+}
+
+.actionCell {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .actionCell {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

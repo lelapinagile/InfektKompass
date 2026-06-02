@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style type="text/css">
+        @page {
+            size: A4 landscape;
+            margin: 0.5cm;
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-family: Arial, sans-serif;
+                font-size: 8pt;
+            }
+        }
+
+        body { font-family: Arial, sans-serif; font-size: 8.5pt; color: #333; line-height: 1.2; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; }
+
+        th {
+            background-color: #d9e1f2;
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        td {
+            border: 0.25pt solid #999;
+            padding: 6px;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        .pathogen-cell {
+            background-color: #eef3ee;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+
+        tr.group-divider td { border-bottom: 2.0pt solid #000 !important; }
+
+        h2 { text-align: center; margin-top: 10px; margin-bottom: 10px; color: #2c3e50; }
+        .section-title { text-align: left; border-bottom: 2px solid #27ae60; padding-bottom: 5px; color: #27ae60; }
+        .muted { font-style: italic; color: #999; }
+    </style>
+    <th:block th:if="${preview}">
+    <style type="text/css">
+        @page { size: auto; margin: 0; }
+        body { width: 100%; font-size: 9pt; }
+    </style>
+    </th:block>
+</head>
+<body>
+
+<h2>Pathogen — Type Mapping Report</h2>
+
+<th:block th:if="${pathogens != null and !pathogens.isEmpty()}">
+
+<h2 class="section-title">Common Pathogens with Associated Types</h2>
+
+<table>
+    <colgroup>
+        <col style="width: 18%;" />
+        <col style="width: 18%;" />
+        <col style="width: 28%;" />
+        <col style="width: 10%;" />
+        <col style="width: 26%;" />
+    </colgroup>
+    <thead>
+    <tr>
+        <th>Pathogen</th>
+        <th>Type</th>
+        <th>Diagnosis</th>
+        <th>Duration</th>
+        <th>Comment</th>
+    </tr>
+    </thead>
+    <tbody>
+    <th:block th:each="p : ${pathogens}">
+
+        <!-- Pathogen has one or more associated types -->
+        <th:block th:if="${!#lists.isEmpty(p.types)}">
+            <tr th:each="t,tStat : ${p.types}" th:classappend="${tStat.last ? 'group-divider' : ''}">
+                <td th:if="${tStat.first}"
+                    th:text="${p.name}"
+                    th:attr="rowspan=${p.types.size()}"
+                    class="pathogen-cell"></td>
+                <td th:text="${t.name}"></td>
+                <td th:text="${t.diagnosis != null and !t.diagnosis.isEmpty()} ? ${t.diagnosis} : '—'"></td>
+                <td th:text="${t.duration != null and !t.duration.isEmpty()} ? ${t.duration} : '—'" style="text-align: center;"></td>
+                <td th:text="${t.comment != null and !t.comment.isEmpty()} ? ${t.comment} : '—'"></td>
+            </tr>
+        </th:block>
+
+        <!-- Pathogen has no associated types -->
+        <th:block th:if="${#lists.isEmpty(p.types)}">
+            <tr class="group-divider">
+                <td th:text="${p.name}" class="pathogen-cell"></td>
+                <td colspan="4" class="muted">No types associated</td>
+            </tr>
+        </th:block>
+
+    </th:block>
+    </tbody>
+</table>
+
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7fafc;
+  font-family: inherit;
+  padding: 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  max-width: 420px;
+  width: 100%;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 1.5rem;
+}
+
+.code {
+  font-size: 5rem;
+  font-weight: 700;
+  color: #94bf05;
+  margin: 0 0 0.25rem;
+  line-height: 1;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0f171a;
+  margin: 0 0 0.75rem;
+}
+
+.message {
+  color: #6e6f70;
+  font-size: 0.95rem;
+  margin: 0 0 2rem;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-block;
+  background-color: #94bf05;
+  color: #ffffff;
+  padding: 0.65rem 1.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}

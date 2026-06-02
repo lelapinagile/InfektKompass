@@ -1,0 +1,16 @@
+﻿meta {
+  name: csrf
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://example.com/api/auth/csrf
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

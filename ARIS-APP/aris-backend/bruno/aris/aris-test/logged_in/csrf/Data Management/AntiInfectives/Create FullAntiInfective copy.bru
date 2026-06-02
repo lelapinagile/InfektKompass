@@ -1,0 +1,64 @@
+meta {
+  name: Create FullAntiInfective copy
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:8080/api/anti_infectives/full
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "activeIngredient": "Levofloxacin",
+    "unitDoses": [
+      {
+        "name": "Levaquin (Brand)",
+        "adultDose": "500mg - 750mg once daily",
+        "highDose": "750mg every 24 hours",
+        "comment": "Original proprietary formulation by Janssen; high bioavailability.",
+        "categoryRestrictorId": 1,
+        "routeIds": [
+          1,
+          2
+        ]
+      },
+      {
+        "name": "Quixin (Ophthalmic)",
+        "adultDose": "1-2 drops in affected eye(s)",
+        "highDose": "8 drops per day max",
+        "comment": "Brand name specifically for topical ophthalmic solution.",
+        "categoryRestrictorId": 1,
+        "routeIds": [
+          1
+        ]
+      },
+      {
+        "name": "Generic Levofloxacin (Sandoz)",
+        "adultDose": "500mg once daily",
+        "highDose": "750mg once daily",
+        "comment": "Generic equivalent; ensure patient is not on magnesium-based antacids.",
+        "categoryRestrictorId": 1,
+        "routeIds": [
+          2
+        ]
+      },
+      {
+        "name": "SUPER Levofloxacin (Sandoz)",
+        "adultDose": "500mg once daily",
+        "highDose": "750mg once daily",
+        "comment": "SUPER equivalent; ensure patient is not on magnesium-based antacids.",
+        "categoryRestrictorId": 1,
+        "routeIds": [
+          2
+        ]
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

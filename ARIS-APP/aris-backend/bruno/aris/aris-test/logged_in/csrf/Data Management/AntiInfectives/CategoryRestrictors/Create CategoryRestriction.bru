@@ -1,0 +1,25 @@
+meta {
+  name: Create CategoryRestriction
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/categoryrestrictors
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "High Restriction",
+    "color": "#ff0000",
+    "description": "High restriction category"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

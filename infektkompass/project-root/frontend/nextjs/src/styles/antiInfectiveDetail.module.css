@@ -1,0 +1,201 @@
+/* antiInfectiveDetail.module.css */
+
+.detailContainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  color: var(--text-primary);
+  font-family: system-ui, sans-serif;
+}
+
+.pageEnter {
+  animation: pageEnter 220ms ease both;
+}
+
+.pageLeave {
+  animation: pageLeave 180ms ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageLeave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.breadcrumb {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.breadcrumbCurrent {
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+@media (min-width: 768px) {
+  .detailContainer {
+    padding: 2rem;
+  }
+}
+
+.backButton {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 600px) {
+  .headerRow {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.bigTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--uk-blue);
+  margin: 0;
+  line-height: 1.2;
+  word-break: break-word;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .bigTitle {
+    font-size: 2.5rem;
+  }
+}
+
+.preparationList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.prepHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (min-width: 600px) {
+  .prepHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.prepName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--uk-blue);
+  margin: 0;
+  word-break: break-word;
+}
+
+.restrictorBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.routesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.routeBadge {
+  background-color: var(--bg-gray);
+  color: var(--uk-blue);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.dosageGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .dosageGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+.dosageItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+  word-break: break-word;
+}
+
+.notesItem {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+  word-break: break-word;
+}
+
+.noData {
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}

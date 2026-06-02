@@ -1,0 +1,15 @@
+meta {
+  name: GetTypesFromParent
+  type: http
+  seq: 11
+}
+
+get {
+  url: http://localhost:8080/api/types/1/children
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

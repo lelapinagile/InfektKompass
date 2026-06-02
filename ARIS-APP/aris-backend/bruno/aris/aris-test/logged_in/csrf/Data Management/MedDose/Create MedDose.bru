@@ -1,0 +1,25 @@
+meta {
+  name: Create MedDose
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/med_doses
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "antiInfectivesId": 1,
+    "treatmentId": 1,
+    "dose": "100 Tricks pro sekunde",
+    "rank": 1,
+    "comment": "von 0 auf 111!"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

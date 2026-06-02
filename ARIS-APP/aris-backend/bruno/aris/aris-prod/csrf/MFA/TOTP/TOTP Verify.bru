@@ -1,0 +1,21 @@
+﻿meta {
+  name: TOTP Verify
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://example.com/api/auth/mfa/totp/verify
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "code": "192221"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

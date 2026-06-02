@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style type="text/css">
+        @page {
+            size: A4 landscape;
+            margin: 0.5cm;
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-family: Arial, sans-serif;
+                font-size: 8pt;
+            }
+        }
+
+        body { font-family: Arial, sans-serif; font-size: 8.5pt; color: #333; line-height: 1.2; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; }
+
+        th {
+            background-color: #d9e1f2;
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        td {
+            border: 0.25pt solid #999;
+            padding: 6px;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        .group-divider { border-bottom: 2.0pt solid #000 !important; }
+        .page-break { page-break-before: always; }
+        h2 { text-align: center; margin-top: 10px; margin-bottom: 10px; color: #2c3e50; }
+        .section-title { text-align: left; border-bottom: 2px solid #c0392b; padding-bottom: 5px; color: #c0392b; }
+    </style>
+    <th:block th:if="${preview}">
+    <style type="text/css">
+        @page { size: auto; margin: 0; }
+        body { width: 100%; font-size: 9pt; }
+        .page-break { page-break-before: auto; }
+    </style>
+    </th:block>
+</head>
+<body>
+
+<h2>Access Management Report</h2>
+
+<!-- ==================== USERS ==================== -->
+<th:block th:if="${users != null and !users.isEmpty()}">
+<h2 class="section-title">Users</h2>
+<table style="width: 80%">
+    <thead>
+    <tr>
+        <th style="width: 10%">ID</th>
+        <th style="width: 25%">Firstname</th>
+        <th style="width: 30%">Lastname</th>
+        <th style="width: 35%">Email</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.userId}" style="text-align: center;"></td>
+        <td th:text="${u.firstname}"></td>
+        <td th:text="${u.lastname}"></td>
+        <td th:text="${u.email}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+<!-- ==================== USER ROLES ==================== -->
+<th:block th:if="${user_roles != null and !user_roles.isEmpty()}">
+<div class="page-break"></div>
+<h2 class="section-title">User Roles</h2>
+<table style="width: 80%">
+    <thead>
+    <tr>
+        <th style="width: 25%">User</th>
+        <th style="width: 25%">Role</th>
+        <th style="width: 25%">Granted From</th>
+        <th style="width: 25%">Granted At</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="ur : ${user_roles}">
+        <td th:text="${ur.user.firstname + ' ' + ur.user.lastname}"></td>
+        <td th:text="${ur.role.name}"></td>
+        <td th:text="${ur.grantedFrom}" style="text-align: center;"></td>
+        <td th:text="${ur.grantedAt}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+<!-- ==================== ROLES ==================== -->
+<th:block th:if="${roles != null and !roles.isEmpty()}">
+<div class="page-break"></div>
+<h2 class="section-title">Roles</h2>
+<table style="width: 70%">
+    <thead>
+    <tr>
+        <th style="width: 15%">ID</th>
+        <th style="width: 35%">Name</th>
+        <th style="width: 50%">Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="role : ${roles}">
+        <td th:text="${role.roleId}" style="text-align: center;"></td>
+        <td th:text="${role.name}"></td>
+        <td th:text="${role.description}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+<!-- ==================== PERMISSIONS ==================== -->
+<th:block th:if="${permissions != null and !permissions.isEmpty()}">
+<div class="page-break"></div>
+<h2 class="section-title">Permissions</h2>
+<table style="width: 70%">
+    <thead>
+    <tr>
+        <th style="width: 15%">ID</th>
+        <th style="width: 35%">Name</th>
+        <th style="width: 50%">Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="perm : ${permissions}">
+        <td th:text="${perm.permissionId}" style="text-align: center;"></td>
+        <td th:text="${perm.name}"></td>
+        <td th:text="${perm.description}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+<!-- ==================== DEPARTMENTS ==================== -->
+<th:block th:if="${departments != null and !departments.isEmpty()}">
+<div class="page-break"></div>
+<h2 class="section-title">Departments</h2>
+<table style="width: 70%">
+    <thead>
+    <tr>
+        <th style="width: 15%">ID</th>
+        <th style="width: 45%">Name</th>
+        <th style="width: 40%">Comment</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="dept : ${departments}">
+        <td th:text="${dept.departmentId}" style="text-align: center;"></td>
+        <td th:text="${dept.name}"></td>
+        <td th:text="${dept.comment}"></td>
+    </tr>
+    </tbody>
+</table>
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.tab {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-text);
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover {
+  color: var(--uk-blue);
+}
+
+.tabActive {
+  color: var(--uk-blue);
+  border-bottom-color: var(--uk-blue);
+}
+
+/* ── Query Bar ─────────────────────────────────────────────────────────────── */
+.queryBar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.queryBar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Revision Snapshot ─────────────────────────────────────────────────────── */
+.entityGroup {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.entityGroupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  background: #f8f9fa;
+  border-bottom: 1px solid transparent;
+  transition: background 0.1s;
+}
+
+.entityGroupHeader:hover {
+  background: #f0f4fa;
+}
+
+.entityGroupHeaderOpen {
+  border-bottom-color: var(--border-color);
+}
+
+.entityGroupTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1a202c;
+  flex: 1;
+}
+
+.entityGroupChevron {
+  font-size: 0.7rem;
+  color: var(--gray-text);
+  transition: transform 0.15s;
+}
+
+.entityGroupChevronOpen {
+  transform: rotate(180deg);
+}
+
+.countBadge {
+  background: var(--uk-blue);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.entityGroupBody {
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+}
+
+/* ── Revision-type badges ──────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.badgeAdd {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badgeMod {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.badgeDel {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ── History table ─────────────────────────────────────────────────────────── */
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.historyTable th {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-text);
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.historyTable td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+  color: #2d3748;
+}
+
+.historyTable tr:last-child td {
+  border-bottom: none;
+}
+
+.historyTable tr:hover td {
+  background: #f7faff;
+}
+
+/* ── JSON / entity data cell ───────────────────────────────────────────────── */
+.kvList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kvRow {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.kvKey {
+  color: var(--gray-text);
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.kvValue {
+  color: #2d3748;
+  word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.kvNull {
+  color: var(--light-gray);
+}
+
+/* nested object / array fallback */
+.jsonRaw {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #2d3748;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: #f8f9fa;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  margin: 0;
+}
+
+/* ── Page header ───────────────────────────────────────────────────────────── */
+.pageCard {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+
+.pageHeaderRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.pageTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+}
+
+.currentRevBadge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #e8f0fe;
+  color: var(--uk-blue);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.currentRevLoading {
+  font-size: 0.8rem;
+  color: var(--light-gray);
+}
+
+.pageDescription {
+  font-size: 0.875rem;
+  color: var(--gray-text);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Error card ────────────────────────────────────────────────────────────── */
+.errorCard {
+  color: var(--danger);
+  padding: 1rem;
+}
+
+/* ── Result summary line ───────────────────────────────────────────────────── */
+.resultSummary {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--gray-text);
+}
+
+/* ── History table cell helpers ────────────────────────────────────────────── */
+.cellRevId {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cellNoWrap {
+  white-space: nowrap;
+}
+
+/* ── Empty / loading states ────────────────────────────────────────────────── */
+.emptyState {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--gray-text);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.loadingState {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--gray-text);
+  font-size: 0.9rem;
+}
+
+/* ── Snapshot entity cards (key‑value grid) ────────────────────────────────── */
+.snapshotRecordList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.snapshotRecord {
+  background: #f8f9fa;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+}
+
+.snapshotRecordHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.snapshotRecordIndex {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--light-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.historyLinkBtn {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--uk-blue);
+  background: none;
+  border: 1px solid var(--uk-blue);
+  border-radius: 4px;
+  padding: 0.1rem 0.45rem;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.12s;
+  line-height: 1.4;
+}
+
+.historyLinkBtn:hover {
+  opacity: 1;
+}

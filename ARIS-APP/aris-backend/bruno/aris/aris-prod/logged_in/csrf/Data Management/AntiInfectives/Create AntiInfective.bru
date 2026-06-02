@@ -1,0 +1,23 @@
+﻿meta {
+  name: Create AntiInfective
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/anti_infectives
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "activeIngredient": "Amoxicillin",
+    "categoryRestrictorsId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

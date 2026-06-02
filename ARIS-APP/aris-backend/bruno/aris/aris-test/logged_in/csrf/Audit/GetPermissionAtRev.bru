@@ -1,0 +1,16 @@
+meta {
+  name: GetPermissionAtRev
+  type: http
+  seq: 30
+}
+
+get {
+  url: http://localhost:8080/api/audit/permissions/1/revision/100
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

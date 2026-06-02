@@ -1,0 +1,16 @@
+meta {
+  name: Add Role To User
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/users/2/roles/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

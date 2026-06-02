@@ -1,0 +1,16 @@
+meta {
+  name: GetSystemAtRev
+  type: http
+  seq: 36
+}
+
+get {
+  url: http://localhost:8080/api/audit/systems/1/revision/200
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

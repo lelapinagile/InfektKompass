@@ -1,0 +1,22 @@
+meta {
+  name: CreateCommonPathogen
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/common_pathogens
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "staufi"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

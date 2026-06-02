@@ -1,0 +1,32 @@
+﻿meta {
+  name: Search MedDose
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://example.com/api/med_doses/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "medDoseId",
+    "ascending": true,
+    "useOrLogic": true,
+    
+    "treatmentId": "",
+    "antiInfectiveId": "",
+    "dose": "",
+    "rank": "",
+    "comment": "von 111"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

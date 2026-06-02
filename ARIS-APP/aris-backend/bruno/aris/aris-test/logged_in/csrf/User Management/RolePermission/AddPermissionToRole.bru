@@ -1,0 +1,15 @@
+meta {
+  name: AddPermissionToRole
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/roles/1/permissions/2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,23 @@
+meta {
+  name: csrf
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  // 1. Fetch the fresh token
+  console.info("Fetching fresh CSRF token...");
+  const res = await bru.runRequest("aris-prod/csrf");
+  
+  // 2. Extract data from the response (assuming your endpoint returns a JSON with these fields)
+  const token = res.data.token;
+  const headerName = res.data.headerName || "X-XSRF-TOKEN";
+  
+  // 3. Log it for debugging
+  console.log(`Setting Header ${headerName}: ${token}`);
+  
+  // 4. Set the header for the CURRENT request
+  req.setHeader(headerName, token);
+}

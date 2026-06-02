@@ -1,0 +1,30 @@
+﻿meta {
+  name: Search Department
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://example.com/api/departments/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "name",
+    "ascending": true,
+    
+    "name": "",
+    "parentId": "",
+    "isRoot": true
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

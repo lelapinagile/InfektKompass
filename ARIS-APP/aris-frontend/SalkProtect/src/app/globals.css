@@ -1,0 +1,47 @@
+:root {
+  --navbar-bg: #00509e;
+  --background-color: #3b1e54;
+  --accent-color: #3b1e54;
+  --base-color: hsl(0, 0%, 100%);
+  --text-color: hsl(0, 0%, 15%);
+  --input-color: hsl(0, 0%, 95%);
+  --incorrect-color: #9b7ebd;
+
+  --uk-blue: #00509e;
+  --uk-blue-hover: #002244;
+  --light-blue: #f1f5f9;
+  --bg-gray: #f7fafc;
+  --border-color: #e2e8f0;
+  --danger: #e53e3e;
+
+  --text: #0f171a;
+  --background: #fcfdfd;
+  --primary: #629ca3;
+  --secondary: #abb5ce;
+  --accent: #888db9;
+
+  /* Brand Colors */
+  --salk-green: #94BF05;
+  --gray-text: #6E6F70;
+  --light-gray: #B0B2B4;
+  --beige-bg: #F6F4EA;
+  --white: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1100px) {
+  body {
+    background: white;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+html {
+  scrollbar-gutter: stable;
+}

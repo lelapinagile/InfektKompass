@@ -1,0 +1,32 @@
+meta {
+  name: Search MedDose
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/med_doses/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 2000,
+    "sortBy": "Id",
+    "ascending": true,
+    "useOrLogic": true,
+    
+    "treatmentId": "",
+    "antiInfectiveId": "",
+    "dose": "",
+    "rank": "",
+    "comment": "von 111"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

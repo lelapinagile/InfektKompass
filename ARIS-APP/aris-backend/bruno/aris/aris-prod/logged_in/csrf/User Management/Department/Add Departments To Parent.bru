@@ -1,0 +1,16 @@
+﻿meta {
+  name: Add Departments To Parent
+  type: http
+  seq: 4
+}
+
+put {
+  url: https://example.com/api/departments/1/parent/2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

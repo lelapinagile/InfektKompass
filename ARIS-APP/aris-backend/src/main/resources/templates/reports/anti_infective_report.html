@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style type="text/css">
+        @page { size: A4 landscape; margin: 0.5cm; }
+        body { font-family: Arial, sans-serif; font-size: 8.5pt; color: #333; }
+
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+
+        th {
+            background-color: #d9e1f2;
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        td {
+            border: 0.25pt solid #999;
+            padding: 6px;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        .group-divider {
+            border-bottom: 2.0pt solid #000 !important;
+        }
+    </style>
+    <th:block th:if="${preview}">
+    <style type="text/css">
+        @page { size: auto; margin: 0; }
+        body { width: 100%; font-size: 9pt; }
+    </style>
+    </th:block>
+</head>
+<body>
+<h2 style="text-align: center;">Antiinfektiva Report</h2>
+<table>
+    <thead>
+    <tr>
+        <th style="width: 15%;">Wirkstoff</th>
+        <th style="width: 18%;">Präparat(e)®</th>
+        <th style="width: 10%;">Route</th>
+        <th style="width: 22%;">Dosierung (Erwachsene)</th>
+        <th style="width: 20%;">Kommentar / Monitoring</th>
+        <th style="width: 15%;">Hochdosis</th>
+    </tr>
+    </thead>
+    <tbody>
+    <th:block th:each="item : ${anti_infectives}">
+        <tr th:each="ud, iterStat : ${item.unitDoses}">
+
+            <td th:if="${iterStat.first}"
+                th:rowspan="${item.unitDoses.size()}"
+                th:text="${item.activeIngredient}"
+                style="font-weight: bold; vertical-align: middle;"
+                th:classappend="group-divider">
+                Wirkstoff
+            </td>
+
+            <td th:text="${ud.name}"
+                th:style="|background-color: ${ud.categoryRestrictor?.color ?: '#ffffff'};|"
+                th:classappend="${iterStat.last} ? 'group-divider' : ''">Präparat</td>
+
+            <td th:classappend="${iterStat.last} ? 'group-divider' : ''">
+                <div th:each="route : ${ud.routes}">
+                    <span th:text="${route.name}">Route</span>
+                </div>
+            </td>
+
+            <td th:text="${ud.adultDose}" th:classappend="${iterStat.last} ? 'group-divider' : ''">Dosierung</td>
+            <td th:text="${ud.comment}" th:classappend="${iterStat.last} ? 'group-divider' : ''">Kommentar</td>
+            <td th:text="${ud.highDose}" th:classappend="${iterStat.last} ? 'group-divider' : ''">Hochdosis</td>
+        </tr>
+    </th:block>
+    </tbody>
+</table>
+</body>
+</html>

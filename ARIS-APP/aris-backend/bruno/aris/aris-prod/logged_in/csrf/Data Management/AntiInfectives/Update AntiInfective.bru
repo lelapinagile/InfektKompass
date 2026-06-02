@@ -1,0 +1,23 @@
+﻿meta {
+  name: Update AntiInfective
+  type: http
+  seq: 7
+}
+
+put {
+  url: https://example.com/api/anti_infectives/2
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "activeIngredient": "Amoxicillin2",
+    "categoryRestrictorsId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

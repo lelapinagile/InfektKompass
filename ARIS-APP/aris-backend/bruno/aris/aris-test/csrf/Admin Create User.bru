@@ -1,0 +1,23 @@
+meta {
+  name: Admin Create User
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/auth/users
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstname": "Test",
+    "lastname": "User",
+    "email": "test.user@example.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

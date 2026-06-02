@@ -1,0 +1,22 @@
+meta {
+  name: Update AntiInfective
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:8080/api/anti_infectives/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "activeIngredient": "Amoxicillin2",
+    "categoryRestrictorsId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+}

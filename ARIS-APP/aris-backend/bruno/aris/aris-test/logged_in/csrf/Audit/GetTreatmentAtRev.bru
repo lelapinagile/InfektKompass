@@ -1,0 +1,16 @@
+meta {
+  name: GetTreatmentAtRev
+  type: http
+  seq: 38
+}
+
+get {
+  url: http://localhost:8080/api/audit/treatments/1/revision/100
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

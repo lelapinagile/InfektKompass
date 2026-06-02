@@ -1,0 +1,22 @@
+meta {
+  name: User Link Magic Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/auth/magic-login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "token": "TTp429HOFMUK_iib_8_s08POZf_BCN3hIQWA1LlJMTk",
+    "email": "test.user@example.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

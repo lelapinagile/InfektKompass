@@ -1,0 +1,30 @@
+﻿meta {
+  name: Search Treatment
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://example.com/api/treatments/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 5,
+    "sortBy": "treatmentId",
+    "ascending": true,
+    "useOrLogic": true,
+    
+    "typeId": "",
+    "rank": 1,
+    "comment": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

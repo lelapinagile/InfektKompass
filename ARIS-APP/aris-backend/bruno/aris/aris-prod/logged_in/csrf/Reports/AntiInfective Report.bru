@@ -1,0 +1,117 @@
+﻿meta {
+  name: AntiInfective Report
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/reports/generate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "templateName": "combined_clinical_report",
+    "fileName": "Staph_Treatment_Review_2026.pdf",
+    "antiInfectiveFilters": {
+      "page": 0,
+      "size": 10,
+      "sortBy": "activeIngredient",
+      "ascending": true,
+      "activeIngredient": "",
+      "route": "",
+      "useOrLogic": false
+    },
+    "pathogenFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "id",
+      "ascending": true,
+      "name": ""
+    },
+    "eventTypeFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "",
+      "ascending": true
+    },
+    "medDoseFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "dose",
+      "ascending": true
+    },
+    "routeFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    },
+    "systemFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    },
+    "treatmentFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "rank",
+      "ascending": true
+    },
+    "typeFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    },
+    "unitDoseFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    },
+    "categoryRestrictorFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    },
+    "userFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "lastname",
+      "ascending": true
+    },
+    "userRoleFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "grantedAt",
+      "ascending": false
+    },
+    "roleFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    },
+    "permissionFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    },
+    "departmentFilters": {
+      "page": 0,
+      "size": -1,
+      "sortBy": "name",
+      "ascending": true
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

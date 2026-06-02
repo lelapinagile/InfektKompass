@@ -1,0 +1,15 @@
+meta {
+  name: Delete MedDose
+  type: http
+  seq: 4
+}
+
+delete {
+  url: http://localhost:8080/api/med_doses/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

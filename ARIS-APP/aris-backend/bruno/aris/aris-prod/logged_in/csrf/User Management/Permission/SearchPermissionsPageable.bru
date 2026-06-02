@@ -1,0 +1,26 @@
+﻿meta {
+  name: SearchPermissionsPageable
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://example.com/api/permission/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 50,
+    "name": "e",
+    "sortBy": "name",
+    "ascending": true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,23 @@
+meta {
+  name: PutPermission
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:8080/api/permission/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "DeleteData",
+    "description": "This user can delete Data"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

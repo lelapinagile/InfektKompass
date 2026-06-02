@@ -1,0 +1,42 @@
+﻿meta {
+  name: Create Full AntiInfective
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://example.com/api/anti_infectives/full
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "activeIngredient": "Amoxicillin",
+    "categoryRestrictorsId": 1,
+    "unitDoses": [
+      {
+        "name": "Standard Oral Dose",
+        "adultDose": "500mg every 8 hours",
+        "highDose": "1g every 8 hours for severe infections",
+        "comment": "Take with food to minimize GI upset",
+        "routes": [
+          { "id": 1 }
+        ]
+      },
+      {
+        "name": "MEGA Oral Dose",
+        "adultDose": "500mg every 1 seconds",
+        "highDose": "1g every 1 seconds for severe infections",
+        "comment": "Take with food to minimize GI upset",
+        "routes": [
+          { "id": 1 }
+        ]
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

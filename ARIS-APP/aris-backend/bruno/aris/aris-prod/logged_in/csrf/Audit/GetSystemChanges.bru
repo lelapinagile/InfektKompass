@@ -1,0 +1,16 @@
+﻿meta {
+  name: GetSystemChanges
+  type: http
+  seq: 35
+}
+
+get {
+  url: https://example.com/api/audit/systems/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

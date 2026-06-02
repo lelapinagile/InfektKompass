@@ -1,0 +1,22 @@
+﻿meta {
+  name: Update Route
+  type: http
+  seq: 3
+}
+
+put {
+  url: https://example.com/api/routes/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "p.o."
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

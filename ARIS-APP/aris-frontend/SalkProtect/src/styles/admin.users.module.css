@@ -1,0 +1,97 @@
+/* admin.users.module.css */
+
+.filterContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+}
+
+@media (min-width: 768px) {
+  .filterContainer { 
+    grid-template-columns: repeat(3, 1fr) auto; 
+    align-items: end;
+  }
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--uk-blue);
+}
+
+.statusBtn {
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  min-width: 80px;
+  transition: opacity 0.2s;
+}
+
+.statusBtn:hover {
+  opacity: 0.8;
+}
+
+.statusActive {
+  background: var(--salk-green);
+  color: white;
+}
+
+.statusDisabled {
+  background: var(--light-gray);
+  color: white;
+}
+
+.actionCell {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.paginationContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.pageBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--white);
+  color: var(--gray-text);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.pageBtn:hover {
+  border-color: var(--uk-blue);
+  color: var(--uk-blue);
+}
+
+.pageBtnActive {
+  background: var(--uk-blue);
+  color: var(--white);
+  border-color: var(--uk-blue);
+}

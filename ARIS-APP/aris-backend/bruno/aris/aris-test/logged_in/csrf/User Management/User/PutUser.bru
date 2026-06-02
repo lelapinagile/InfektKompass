@@ -1,0 +1,27 @@
+meta {
+  name: PutUser
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:8080/api/users/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstname": "Jane",
+    "lastname": "Doe",
+    "password": "NewSecret123",
+    "isEnabled": true,
+    "email": "updated@email.com"
+  }
+  
+  
+}
+
+settings {
+  encodeUrl: true
+}

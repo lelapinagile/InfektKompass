@@ -1,0 +1,23 @@
+meta {
+  name: Create Treatment
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/treatments
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "typeId": 1,
+    "rank": 1,
+    "comment": "Nur bei Dummheit"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

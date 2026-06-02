@@ -1,0 +1,22 @@
+meta {
+  name: CreateLink
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/unit_dose_routes
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "unitDoseId": 1,
+    "routeId": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+}

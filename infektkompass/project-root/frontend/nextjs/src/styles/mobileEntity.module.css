@@ -1,0 +1,245 @@
+/* ─── Page wrapper ─────────────────────────────────────────── */
+.pageEnter {
+  animation: pageEnter 220ms ease both;
+}
+
+.pageLeave {
+  animation: pageLeave 180ms ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageLeave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.page {
+  padding: 24px 32px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 20px;
+}
+
+/* ─── Desktop grid: 3 columns (accordion) ───────────────────── */
+.letterGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* ─── Desktop newspaper layout (3 CSS columns, free-flowing) ── */
+.newspaperGrid {
+  column-count: 3;
+  column-gap: 20px;
+}
+
+.newspaperSection {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.newspaperLetterHeader {
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Empty letter block in newspaper layout */
+.newspaperEmpty {
+  opacity: 0.35;
+}
+
+.emptyLabel {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* ─── Mobile grid: 1 column ─────────────────────────────────── */
+.letterGridMobile {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+/* ─── Letter section (wraps button + dropdown) ──────────────── */
+.letterSection {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ─── Letter button ─────────────────────────────────────────── */
+.letterButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  transition:
+    background 0.18s,
+    color 0.18s;
+  text-align: left;
+}
+
+.letterButton:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.letterButton.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Letters with no systems — greyed out, not clickable */
+.letterButton.empty {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.letterLabel {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* System count badge */
+.count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  padding: 1px 8px;
+  min-width: 22px;
+  text-align: center;
+}
+
+.letterButton.active .count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── Arrow icon ─────────────────────────────────────────────── */
+.arrow {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 0.22s ease;
+  flex-shrink: 0;
+}
+
+.activeArrow {
+  transform: rotate(180deg);
+}
+
+/* ─── Expanded systems list ──────────────────────────────────── */
+.systemsDropdown {
+  padding: 8px;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ─── Individual system card ─────────────────────────────────── */
+.systemCard {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 7px;
+  border: 1px solid #e8eef5;
+  background: #f8fafc;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+  cursor: pointer;
+}
+
+.systemCard:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.04);
+  background: #f1f5f9;
+}
+
+.systemCard strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.systemCard p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* ─── All Systems shortcut link ──────────────────────────────────── */
+.allSystemsLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 20px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  transition: background 0.15s;
+}
+
+.allSystemsLink::before {
+  content: "⊞";
+  font-size: 1.1rem;
+}
+
+.allSystemsLink:hover {
+  background: #1d4ed8;
+}

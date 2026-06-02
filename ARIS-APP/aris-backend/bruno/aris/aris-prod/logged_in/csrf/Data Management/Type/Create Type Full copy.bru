@@ -1,0 +1,60 @@
+meta {
+  name: Create Type Full copy
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/types/full
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Pneumonia - Community Acquired",
+    "comment": "Standard empirical therapy for CAP",
+    "duration": "5-7 days",
+    "diagnosis": "J18.9",
+    "eventTypeId": 1,
+    "systemIds": [
+      1
+    ],
+    "parentTypeId": null,
+    "commonPathogens": [
+      {
+        "id": null,
+        "name": "Streptococcus pneumoniae"
+      },
+      {
+        "id": null,
+        "name": "Haemophilus influenzae"
+      }
+    ],
+    "treatments": [
+      {
+        "comment": "First-line therapy",
+        "rank": 1,
+        "medDoses": [
+          {
+            "dose": "500mg TDS",
+            "rank": 1,
+            "comment": "Oral",
+            "antiInfectivesId": 1
+          },
+          {
+            "dose": "1g OD",
+            "rank": 2,
+            "comment": "Oral",
+            "antiInfectivesId": 1
+          }
+        ]
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

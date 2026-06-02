@@ -1,0 +1,14 @@
+meta {
+  name: csrf
+  seq: 2
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  let xsrf = bru.getVar("xsrf");
+  console.log(`set Header ${xsrf.headerName}: ${xsrf.token}`);
+  req.setHeader(xsrf.headerName, xsrf.token);
+}

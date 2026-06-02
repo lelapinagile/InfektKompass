@@ -1,0 +1,30 @@
+meta {
+  name: Search Treatment
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/treatments/search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 5000,
+    "sortBy": "Id",
+    "ascending": true,
+    "useOrLogic": true,
+    
+    "typeId": "",
+    "rank": 1,
+    "comment": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

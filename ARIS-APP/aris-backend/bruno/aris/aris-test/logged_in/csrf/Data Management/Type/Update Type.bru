@@ -1,0 +1,27 @@
+meta {
+  name: Update Type
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:8080/api/types/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Pneumonia2",
+    "comment": "Typical community-acquired pneumonia guidelines.",
+    "duration": "5-7 days",
+    "eventTypeId": 1,
+    "systemId": 1,
+    "parentTypeId": null
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

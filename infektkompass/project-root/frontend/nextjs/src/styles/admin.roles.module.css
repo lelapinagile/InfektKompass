@@ -1,0 +1,169 @@
+/* admin.roles.module.css */
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+}
+
+.sidebar {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.sidebarHeader {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebarTitle {
+  margin: 0 0 10px 0;
+  color: var(--uk-blue);
+}
+
+.sidebarForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roleItem {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.roleItem:hover {
+  background-color: var(--beige-bg);
+}
+
+.roleItemActive {
+  background-color: #f0f7ff;
+  border-left: 5px solid var(--uk-blue);
+  padding-left: 15px; 
+}
+
+.roleName {
+  display: block;
+  font-weight: 700;
+  color: var(--uk-blue);
+  margin-bottom: 4px;
+}
+
+.roleDesc {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--gray-text);
+  line-height: 1.4;
+}
+
+.deleteBtn {
+  padding: 4px 8px;
+}
+
+.mainContent {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 768px) {
+  .mainContent {
+    padding: 30px;
+  }
+}
+
+.sectionHeader {
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--salk-green);
+  padding-bottom: 10px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--uk-blue);
+}
+
+.sectionSubtitle {
+  margin: 0;
+  color: var(--light-gray);
+}
+
+.permissionName {
+  font-weight: 700;
+  color: var(--uk-blue);
+}
+
+.permissionDesc {
+  font-size: 0.85rem;
+  color: var(--gray-text);
+}
+
+.actionCell {
+  width: 100px;
+  text-align: right;
+}
+
+/* Badge System for User Roles */
+.roleBadgeContainer {
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.roleBadge {
+  background: var(--uk-blue);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.roleBadgeRemove {
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.assignHeader {
+  color: var(--uk-blue);
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: var(--light-gray);
+  text-align: center;
+  gap: 15px;
+}

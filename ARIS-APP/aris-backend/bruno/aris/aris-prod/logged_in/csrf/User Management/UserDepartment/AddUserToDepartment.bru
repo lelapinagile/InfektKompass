@@ -1,0 +1,16 @@
+﻿meta {
+  name: AddUserToDepartment
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://example.com/api/departments/1/users/1
+  body: json
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

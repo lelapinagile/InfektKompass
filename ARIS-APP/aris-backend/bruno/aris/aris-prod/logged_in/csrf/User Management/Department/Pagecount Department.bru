@@ -1,0 +1,30 @@
+﻿meta {
+  name: Pagecount Department
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://example.com/api/departments/pageCount
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "page": 0,
+    "size": 20,
+    "sortBy": "name",
+    "ascending": true,
+    
+    "name": "",
+    "parentId": "",
+    "isRoot": true
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

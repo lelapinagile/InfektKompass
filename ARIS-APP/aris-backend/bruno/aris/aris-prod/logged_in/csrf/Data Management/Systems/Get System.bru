@@ -1,0 +1,16 @@
+﻿meta {
+  name: Get System
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://example.com/api/systems/2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

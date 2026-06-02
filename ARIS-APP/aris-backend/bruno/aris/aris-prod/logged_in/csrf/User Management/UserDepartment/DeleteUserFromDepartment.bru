@@ -1,0 +1,16 @@
+﻿meta {
+  name: DeleteUserFromDepartment
+  type: http
+  seq: 3
+}
+
+delete {
+  url: https://example.com/api/departments/2/users/3
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

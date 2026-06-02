@@ -1,0 +1,15 @@
+meta {
+  name: Remove Department From Parent
+  type: http
+  seq: 7
+}
+
+delete {
+  url: http://localhost:8080/api/departments/2/parent
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

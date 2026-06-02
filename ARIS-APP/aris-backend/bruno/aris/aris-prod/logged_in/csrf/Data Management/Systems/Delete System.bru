@@ -1,0 +1,16 @@
+﻿meta {
+  name: Delete System
+  type: http
+  seq: 3
+}
+
+delete {
+  url: https://example.com/api/systems/2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

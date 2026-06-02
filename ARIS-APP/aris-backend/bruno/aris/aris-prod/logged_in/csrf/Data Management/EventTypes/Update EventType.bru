@@ -1,0 +1,23 @@
+﻿meta {
+  name: Update EventType
+  type: http
+  seq: 7
+}
+
+put {
+  url: https://example.com/api/event_types/2
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Obama",
+    "comment": "Birne"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

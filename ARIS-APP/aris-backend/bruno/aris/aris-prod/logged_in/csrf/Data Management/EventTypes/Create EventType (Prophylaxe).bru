@@ -1,0 +1,23 @@
+﻿meta {
+  name: Create EventType (Prophylaxe)
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/event_types
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Prophylaxe",
+    "comment": "test1"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

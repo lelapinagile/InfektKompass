@@ -1,0 +1,230 @@
+.body {
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-color);
+  text-align: center;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-gray);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper {
+  background-color: var(--base-color);
+  min-height: 100vh;
+  width: min(60%, 800px);
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.home {
+  fill: var(--text-color);
+  height: 250px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.form {
+  width: min(400px, 100%);
+  margin-top: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.form > div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.form .label {
+  flex-shrink: 0;
+  height: 50px;
+  width: 50px;
+  background-color: var(--uk-blue);
+  fill: var(--base-color);
+  color: var(--base-color);
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.graphic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  width: 24px;
+  color: var(--base-color);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.input {
+  box-sizing: border-box;
+  flex-grow: 1;
+  min-width: 0;
+  height: 50px;
+  border: 2px solid var(--input-color);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  padding: 1em;
+  font: inherit;
+  background-color: var(--input-color);
+  transition: 200ms ease;
+}
+
+.input:hover {
+  border-color: var(--uk-blue);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--uk-blue);
+}
+
+div:has(.input:focus) > label {
+  background-color: var(--uk-blue-hover);
+}
+
+.input::placeholder {
+  color: var(--text-color);
+}
+
+.checkbox {
+  justify-self: flex-start;
+}
+
+.button {
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  padding: 0.85em;
+  height: 50px;
+  min-width: 180px;
+  background-color: var(--uk-blue);
+  color: var(--base-color);
+  font: inherit;
+  font-weight: 600px;
+  cursor: pointer;
+  transition: 200ms ease;
+}
+
+.button:hover {
+  background-color: var(--uk-blue-hover);
+}
+
+.button:focus {
+  outline: none;
+  background-color: var(--uk-blue-hover);
+}
+
+.link {
+  text-decoration: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.confirmationWrapper {
+  position: fixed;
+  inset: 0 50%;
+  transform: translateX(-50%);
+  background-color: var(--base-color);
+  min-height: 100vh;
+  width: min(60%, 800px);
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmationInputWrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.codeInput {
+  height: 30px;
+  width: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.noCode {
+}
+
+.checkCredentials {
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 1100px) {
+  .wrapper {
+    width: 100%;
+  }
+
+  .confirmationWrapper {
+    width: 100%;
+  }
+}
+
+.incorrect label {
+  background-color: var(--danger);
+}
+
+.incorrect .input:not(:focus) {
+  border-color: var(--danger);
+}
+
+.errorMessage {
+  min-height: 1.5em;
+  color: var(--danger);
+  font: inherit;
+  margin: 0;
+}
+
+.switch > p {
+  display: inline;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+.shake {
+  animation: shake 0.5s;
+}

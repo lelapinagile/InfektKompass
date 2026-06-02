@@ -1,0 +1,16 @@
+﻿meta {
+  name: GetSystemAtRev
+  type: http
+  seq: 36
+}
+
+get {
+  url: https://example.com/api/audit/systems/1/revision/2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

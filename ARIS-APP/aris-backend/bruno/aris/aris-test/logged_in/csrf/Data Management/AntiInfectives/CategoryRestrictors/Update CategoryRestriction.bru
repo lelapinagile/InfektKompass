@@ -1,0 +1,25 @@
+meta {
+  name: Update CategoryRestriction
+  type: http
+  seq: 3
+}
+
+put {
+  url: http://localhost:8080/api/categoryrestrictors/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Low Restriction",
+    "color": "#00ff00",
+    "description": "Lowest restriction category"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

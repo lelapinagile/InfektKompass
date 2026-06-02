@@ -1,0 +1,22 @@
+﻿meta {
+  name: CreateCommonPathogen
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://example.com/api/common_pathogens
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "eli"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

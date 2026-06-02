@@ -1,0 +1,58 @@
+/* admin.system.module.css */
+
+.wrapper {
+  max-width: 900px;
+}
+
+.formSection {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+@media (min-width: 768px) {
+  .formSection {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .inputGroup {
+    flex-direction: row;
+  }
+}
+
+.inputField {
+  flex: 1;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.idColumn {
+  width: 80px;
+  color: var(--light-gray);
+}
+
+.actionCell {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

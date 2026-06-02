@@ -1,0 +1,15 @@
+meta {
+  name: DeleteUser
+  type: http
+  seq: 7
+}
+
+delete {
+  url: http://localhost:8080/api/users/3
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,23 @@
+meta {
+  name: AddCommonPathogenToType
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/type_common_pathogens
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "typeId": 1,
+      "pathogenId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
