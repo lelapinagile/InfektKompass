@@ -78,7 +78,7 @@ magic-link:
 
 logging:
   level:
-    org.springframework.security: TRACE
+    org.springframework.security: WARN
 
 management:
   endpoints:
