@@ -1,0 +1,42 @@
+# Dependabot opens pull requests for security fixes and version updates.
+# Every PR is built and tested by .github/workflows/ci.yml before merge.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /ARIS-APP/aris-backend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      spring:
+        patterns: ["org.springframework*"]
+
+  - package-ecosystem: npm
+    directories:
+      - /ARIS-APP/aris-frontend/SalkProtect
+      - /infektkompass/project-root/frontend/nextjs
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      next-react:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react*"]
+
+  - package-ecosystem: docker
+    directories:
+      - /infektkompass/project-root/backend
+      - /infektkompass/project-root/frontend
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker-compose
+    directories:
+      - /infektkompass/project-root
+      - /ARIS-APP
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
