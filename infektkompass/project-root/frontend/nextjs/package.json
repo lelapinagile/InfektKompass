@@ -14,7 +14,7 @@
     "next": "^15.5.29",
     "react": "^19.1.10",
     "react-dom": "^19.1.10",
-    "swr": "^2.3.6"
+    "swr": "^2.5.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
